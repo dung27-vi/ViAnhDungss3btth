@@ -1,0 +1,30 @@
+CREATE DATABASE session3_BTTH;
+USE session3_BTTH;
+
+CREATE TABLE PRODUCTS (
+    PRODUCTS_ID VARCHAR(10) PRIMARY KEY,
+    PRODUCTS_NAME VARCHAR(100) NOT NULL,
+    PRODUCTS_SIZE ENUM ("s" , "M" , "L" ,"XL") NOT NULL,
+    PRODUCTS_PRICE DECIMAL(18, 2) 
+);
+
+INSERT INTO PRODUCTS (PRODUCTS_ID,PRODUCTS_NAME,PRODUCTS_SIZE,PRODUCTS_PRICE )
+VALUES
+    ("P01", "Áo sơ mi trắng"," L ", "250000"),
+	("P02", "Quần Jean xanh"," M ", "450000"),
+	("P03", "Áo thun Basic"," XL ", "150000"),
+	("P04", "Áo hoodie"," NULL ", "-200000");
+	
+UPDATE PRODUCTS
+SET price = 400000
+WHERE products_id = "P02";
+
+UPDATE PRODUCTS
+SET price = price * 1.1 
+WHERE products_id <> "P000";
+
+DELETE FROM PRODUCTS WHERE products_id = "P03";
+
+SELECT * FROM PRODUCTS;
+
+
